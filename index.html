@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Неоновый рой: Подземелье</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <h1 class="logo">НЕОНОВЫЙ <span>РОЙ</span> <small>ПОДЗЕМЕЛЬЕ</small></h1>
+
+    <div class="stage">
+      <canvas id="game" width="960" height="600"></canvas>
+
+      <!-- Главное меню -->
+      <div id="menu" class="over">
+        <h2 class="title">ПОДЗЕМЕЛЬЕ РОЯ</h2>
+        <p class="sub">Зачищай комнаты, собирай предметы, найди и победи Королеву Роя</p>
+        <div class="cards">
+          <button id="mode1" class="card mode"><div class="icon">🧍</div><b>1 игрок</b><small>WASD + мышь</small></button>
+          <button id="mode2" class="card mode"><div class="icon">🧑‍🤝‍🧑</div><b>2 игрока</b><small>вместе за одной клавиатурой</small></button>
+          <button id="mode3" class="card mode"><div class="icon">🌐</div><b>Онлайн: создать</b><small>вы хост, друзья заходят по сети</small></button>
+          <button id="mode4" class="card mode"><div class="icon">🔌</div><b>Онлайн: войти</b><small>к другу в той же Wi-Fi сети</small></button>
+        </div>
+        <table class="controls">
+          <tr><td><b class="p1">Игрок 1</b></td><td>WASD — ходить · мышь — целиться · зажать кнопку — атака</td></tr>
+          <tr><td><b class="p2">Игрок 2</b></td><td>стрелки — ходить · атакует сам ближайшего врага</td></tr>
+          <tr><td>🎮</td><td>геймпад: левый стик — ходить, правый — целиться и бить</td></tr>
+          <tr><td>⏸</td><td>P или Esc — пауза</td></tr>
+          <tr><td>🌐</td><td>онлайн: хост запускает START_ONLINE.bat, у всех своё управление WASD + мышь</td></tr>
+        </table>
+        <p class="hint">Рекорд: этаж <b id="best">0</b></p>
+      </div>
+
+      <!-- Лобби игры по сети -->
+      <div id="lobby" class="over" hidden>
+        <h2 class="title" id="lobby-title">ЛОББИ</h2>
+        <p class="sub" id="lobby-addr"></p>
+        <div id="lobby-list" class="cards lobby"></div>
+        <button id="lobby-start" class="big-btn">▶ Начать забег</button>
+        <p class="hint" id="lobby-hint"></p>
+      </div>
+
+      <!-- Выбор героя -->
+      <div id="pick" class="over" hidden>
+        <h2 class="title" id="pick-title">ИГРОК 1 — ВЫБЕРИ ГЕРОЯ</h2>
+        <div id="heroes" class="cards heroes"></div>
+      </div>
+
+      <!-- Выбор предмета с пьедестала -->
+      <div id="cards-wrap" class="over" hidden>
+        <h2 class="title gold" id="cards-title">ВЫБЕРИ ПРЕДМЕТ</h2>
+        <div id="cards" class="cards"></div>
+      </div>
+
+      <!-- Конец забега -->
+      <div id="over" class="over" hidden>
+        <h2>GAME OVER</h2>
+        <p>Дошли до этажа <b id="over-floor">1</b> · очки <b id="over-score">0</b></p>
+        <p>Убийства: <b id="over-kills"></b></p>
+        <button id="again">В меню</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Порядок важен: сначала движок и данные, в конце — главный цикл -->
+  <script src="js/engine.js"></script>
+  <script src="js/heroes.js"></script>
+  <script src="js/upgrades.js"></script>
+  <script src="js/enemies.js"></script>
+  <script src="js/rooms.js"></script>
+  <script src="js/boss.js"></script>
+  <script src="js/dungeon.js"></script>
+  <script src="js/players.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/bombs.js"></script>
+  <script src="js/gojo.js"></script>
+  <script src="js/stands.js"></script>
+  <script src="js/bosses.js"></script>
+  <script src="js/difficulty.js"></script>
+  <script src="js/balance.js"></script>
+  <script src="js/extras.js"></script>
+  <script src="js/shop.js"></script>
+  <script src="js/chests.js"></script>
+  <script src="js/hud.js"></script>
+  <script src="js/ults.js"></script>
+  <script src="js/balance2.js"></script>
+  <script src="js/heroes2.js"></script>
+  <script src="js/arena.js"></script>
+  <script src="js/arena2.js"></script>
+  <script src="js/sprites.js"></script>
+  <script src="js/modes.js"></script>
+  <script src="js/mutators.js"></script>
+  <script src="js/net.js"></script>
+</body>
+</html>
